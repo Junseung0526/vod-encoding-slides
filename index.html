@@ -177,26 +177,26 @@ body.embed #bar{display:none}
 
 <!-- 5 -->
 <section class="s">
-  <div class="k">구성</div>
+  <div class="k">구성 · 쓴 이유</div>
   <h1>AWS 서비스 15개를<br><span class="b">파일 하나</span>로 2분 만에 배포해요</h1>
   <div style="position:absolute;right:140px;top:110px;text-align:right"><div class="crop shot" style="width:713px;height:122px"><img src="img/crop1.png" style="width:100%;left:0;top:0"></div><div class="src">리소스 38개 CREATE_COMPLETE (실제 콘솔)</div></div>
   <div class="ev" style="margin-top:64px">
     <div class="svc">
-      <div style="background:var(--bl2);color:var(--bl)">API Gateway<span>HTTPS 주소</span></div>
-      <div>Lambda<span>API · 검사 · DLQ</span></div>
-      <div style="background:var(--bl2);color:var(--bl)">SQS<span>작업 대기열 · DLQ</span></div>
-      <div>DynamoDB<span>작업 상태</span></div>
-      <div>EC2<span>인코딩 워커</span></div>
-      <div>Auto Scaling<span>워커 1~4대</span></div>
-      <div>VPC<span>AZ 2곳</span></div>
-      <div>S3<span>원본 · 결과물</span></div>
-      <div>S3 Glacier<span>원본 보관</span></div>
-      <div>SNS<span>메일 알림</span></div>
-      <div>CloudWatch<span>지표 · 알람</span></div>
-      <div>CloudTrail<span>감사 기록</span></div>
-      <div style="background:var(--bl2);color:var(--bl)">CloudFormation<span>전체 자동 배포</span></div>
-      <div>Systems Manager<span>최신 AMI</span></div>
-      <div>IAM<span>LabRole</span></div>
+      <div style="background:var(--bl2);color:var(--bl)">API Gateway<span>서버 없이 HTTPS 입구</span></div>
+      <div>Lambda<span>짧은 일만 · 쓴 만큼 과금</span></div>
+      <div style="background:var(--bl2);color:var(--bl)">SQS<span>몰려도 작업을 안 잃음</span></div>
+      <div>DynamoDB<span>서버 없이 상태 저장</span></div>
+      <div>EC2<span>15분 넘는 변환도 가능</span></div>
+      <div>Auto Scaling<span>대기 수만큼 1~4대</span></div>
+      <div>VPC<span>AZ 2곳 · 들어오는 연결 0</span></div>
+      <div>S3<span>서버 안 거치고 업로드</span></div>
+      <div>S3 Glacier<span>안 보는 원본은 싸게</span></div>
+      <div>SNS<span>완료·실패·증설 메일</span></div>
+      <div>CloudWatch<span>대기 수로 확장 판단</span></div>
+      <div>CloudTrail<span>누가 뭘 바꿨는지 기록</span></div>
+      <div style="background:var(--bl2);color:var(--bl)">CloudFormation<span>파일 하나로 똑같이 재현</span></div>
+      <div>Systems Manager<span>항상 최신 서버 이미지</span></div>
+      <div>IAM<span>Lab 권한 하나로 연결</span></div>
     </div>
   </div>
   <div class="n">5</div>
@@ -212,12 +212,12 @@ body.embed #bar{display:none}
     <div class="card" data-step><div class="chip">축소 보호</div><div class="h">변환 중엔 안 꺼요</div><div class="d">줄일 때도 일하는<br>워커는 남겨둬요</div></div>
   </div>
     <div class="sim" id="sim" data-step>
-      <div class="sim-in"><span>동시 업로드</span><input type="range" id="sim-n" min="1" max="24" value="16" aria-label="동시 업로드 영상 수"><b id="sim-nv">16개</b></div>
+      <div class="sim-in"><span>동시 업로드</span><input type="range" id="sim-n" min="1" max="60" value="24" aria-label="동시 업로드 영상 수"><b id="sim-nv">24개</b></div>
       <div class="sim-w"><span>워커</span><div id="sim-w"><i></i><i></i><i></i><i></i></div></div>
       <div class="sim-out"><div><span>서버 1대</span><i><u id="sim-a"></u></i><b id="sim-at"></b></div><div class="on"><span>자동 확장</span><i><u id="sim-b"></u></i><b id="sim-bt"></b></div></div>
     </div>
   </div>
-  <div class="src" style="margin-top:28px">AWS 공식 문서 "Scaling policy based on Amazon SQS"의 업로드 → 인코딩 예시와 같은 방식 · 아래 막대는 영상당 47초 단순 계산 (워커 켜지는 시간 제외)</div>
+  <div class="src" style="margin-top:28px">AWS 공식 문서 "Scaling policy based on Amazon SQS"의 업로드 → 인코딩 예시와 같은 방식 · 아래 막대: 영상당 47초 · 추가 워커는 실측대로 업로드 약 9분 뒤 투입 (SQS 지표 지연)</div>
   <div class="n">6</div>
 </section>
 
@@ -225,10 +225,12 @@ body.embed #bar{display:none}
 <section class="s">
   <div class="k">업로드 · 검증</div>
   <h1>확장자만 바꾼 가짜 영상은<br><span class="b">Lambda가</span> 걸러내요</h1>
-  <div class="ev">
+  <div class="ev" style="flex-direction:column;gap:52px;margin-top:48px"><div style="display:flex;gap:36px;width:100%">
     <div class="card"><div class="h">S3로 바로 업로드</div><div class="d">서명된 주소로 올려서<br>큰 파일이 서버를 안 거쳐요</div></div>
     <div class="card"><div class="h">100MB · 영상만</div><div class="d">크기와 형식을<br>서명 조건으로 제한해요</div></div>
     <div class="card on"><div class="h"><span>진짜 영상만</span> 대기열로</div><div class="d">파일 앞부분 바이트를 보고<br>아니면 바로 실패 + 메일</div></div>
+  </div>
+    <div style="align-self:flex-start;display:flex;align-items:center;gap:44px"><div class="crop shot" style="width:1034px;height:160px;position:relative"><img src="tour/fake.png" style="width:100%;left:0;top:0"></div><div class="src" style="margin:0;font-size:26px">관리 화면 · 06-not-a-video.mp4<br><b style="color:var(--red)">재시도 없이 바로 중단</b></div></div>
   </div>
   <div class="n">7</div>
 </section>
@@ -289,7 +291,7 @@ body.embed #bar{display:none}
 </section>
 
 <!-- 12 -->
-<section class="s" id="tour" style="padding:60px 140px 50px" data-act="라이브 시연 먼저. 막히면 → 를 눌러 실제 화면 둘러보기 (4단계)">
+<section class="s" id="tour" style="padding:60px 140px 50px" data-act="업로드 → 재생 화질 → 메일만. 막히면 → 를 눌러 실제 화면 둘러보기 (4단계)">
   <div class="k">시연</div>
   <h1 style="font-size:56px">직접 보여드릴게요</h1>
   <div class="ev" style="margin-top:24px;justify-content:center"><div class="browser">
@@ -308,13 +310,13 @@ body.embed #bar{display:none}
 <!-- 13 -->
 <section class="s">
   <div class="k">결과</div>
-  <h1>실제 AWS에서 <span class="b">전부</span> 확인했어요</h1>
+  <h1>몰려도 늘어나고, 죽어도 이어서<br>실제 AWS에서 <span class="b">전부</span> 확인했어요</h1>
   <div class="ev">
     <div class="list" style="gap:12px">
       <div class="li" style="grid-template-columns:380px 1fr"><span style="color:var(--t2)">배포</span><span>2분 · 리소스 38개</span></div>
       <div class="li" style="grid-template-columns:380px 1fr"><span style="color:var(--t2)">인코딩 + HLS</span><span>영상당 14~48초 · 720p ↔ 360p 전환</span></div>
       <div class="li" style="grid-template-columns:380px 1fr"><span style="color:var(--t2)">가짜 영상</span><span>바로 실패 처리</span></div>
-      <div class="li" style="grid-template-columns:380px 1fr"><span style="color:var(--t2)">자동 확장</span><span>1 → 3 → 4대 · 끝나면 1대로</span></div>
+      <div class="li" style="grid-template-columns:380px 1fr"><span style="color:var(--t2)">자동 확장</span><span>24개 → 1 → 3 → 4대 (약 9분 뒤) · 끝나면 1대로</span></div>
       <div class="li" style="grid-template-columns:380px 1fr"><span style="color:var(--t2)">장애 복구</span><span>바로 교체 · 작업은 시도 2로 완료</span></div>
       <div class="li" style="grid-template-columns:380px 1fr"><span style="color:var(--t2)">3번 실패</span><span>DLQ → 실패 처리 · 메일</span></div>
     </div>
@@ -327,6 +329,133 @@ body.embed #bar{display:none}
   <h1 style="font-size:160px;letter-spacing:-.02em">Q&amp;A</h1>
   <p class="sub" style="font-size:36px">감사합니다 · 22260018 김준승</p>
   <div class="n" style="left:140px;right:auto">github.com/Junseung0526/vod-encoding-pipeline</div>
+</section>
+
+
+<!-- A -->
+<section class="s cover">
+  <div class="k">부록</div>
+  <h1>실제 화면 모음</h1>
+  <p class="sub">2026-12-03 AWS Academy Learner Lab 실제 배포에서 찍은 화면</p>
+</section>
+
+<!-- A1 -->
+<section class="s" style="padding:80px 140px 70px">
+  <div class="k">부록 01</div>
+  <h1 style="font-size:52px">관리 화면 · 워커 4대가 동시에 인코딩</h1>
+  <div class="ap"><img src="img/27-관리화면-워커4대.png"></div>
+</section>
+
+<!-- A2 -->
+<section class="s" style="padding:80px 140px 70px">
+  <div class="k">부록 02</div>
+  <h1 style="font-size:52px">HLS 재생 (S3 outputs/ 공개)</h1>
+  <div class="ap"><img src="img/24-HLS-재생-S3공개.png"></div>
+</section>
+
+<!-- A3 -->
+<section class="s" style="padding:80px 140px 70px">
+  <div class="k">부록 03</div>
+  <h1 style="font-size:52px">S3 outputs/…/hls/ 조각 파일</h1>
+  <div class="ap"><img src="img/25-S3-HLS-파일.png"></div>
+</section>
+
+<!-- A4 -->
+<section class="s" style="padding:80px 140px 70px">
+  <div class="k">부록 04</div>
+  <h1 style="font-size:52px">CloudFormation 리소스 38개</h1>
+  <div class="ap"><img src="img/19-CloudFormation-리소스38개.png"></div>
+</section>
+
+<!-- A5 -->
+<section class="s" style="padding:80px 140px 70px">
+  <div class="k">부록 05</div>
+  <h1 style="font-size:52px">CloudFormation 출력값</h1>
+  <div class="ap"><img src="img/18-CloudFormation-출력.png"></div>
+</section>
+
+<!-- A6 -->
+<section class="s" style="padding:80px 140px 70px">
+  <div class="k">부록 06</div>
+  <h1 style="font-size:52px">SQS 작업 대기열 + DLQ</h1>
+  <div class="ap"><img src="img/20-SQS-대기열-DLQ.png"></div>
+</section>
+
+<!-- A7 -->
+<section class="s" style="padding:80px 140px 70px">
+  <div class="k">부록 07</div>
+  <h1 style="font-size:52px">API Gateway → Lambda</h1>
+  <div class="ap"><img src="img/22-APIGateway-Lambda통합.png"></div>
+</section>
+
+<!-- A8 -->
+<section class="s" style="padding:80px 140px 70px">
+  <div class="k">부록 08</div>
+  <h1 style="font-size:52px">Lambda 함수 4개</h1>
+  <div class="ap"><img src="img/23-Lambda-함수4개.png"></div>
+</section>
+
+<!-- A9 -->
+<section class="s" style="padding:80px 140px 70px">
+  <div class="k">부록 09</div>
+  <h1 style="font-size:52px">DynamoDB 테이블 3개</h1>
+  <div class="ap"><img src="img/21-DynamoDB-테이블3개.png"></div>
+</section>
+
+<!-- A10 -->
+<section class="s" style="padding:80px 140px 70px">
+  <div class="k">부록 10</div>
+  <h1 style="font-size:52px">DynamoDB 작업 기록</h1>
+  <div class="ap"><img src="img/31-DynamoDB-작업기록.png"></div>
+</section>
+
+<!-- A11 -->
+<section class="s" style="padding:80px 140px 70px">
+  <div class="k">부록 11</div>
+  <h1 style="font-size:52px">CloudWatch · 워커당 대기 > 2 경보</h1>
+  <div class="ap"><img src="img/28-CloudWatch-대기열기준-확장알람.png"></div>
+</section>
+
+<!-- A12 -->
+<section class="s" style="padding:80px 140px 70px">
+  <div class="k">부록 12</div>
+  <h1 style="font-size:52px">CloudWatch 대시보드</h1>
+  <div class="ap"><img src="img/29-CloudWatch-대시보드.png"></div>
+</section>
+
+<!-- A13 -->
+<section class="s" style="padding:80px 140px 70px">
+  <div class="k">부록 13</div>
+  <h1 style="font-size:52px">Auto Scaling 활동 기록 (1→3→4대, 자동 교체)</h1>
+  <div class="ap"><img src="img/30-AutoScaling-활동기록-확장-교체.png"></div>
+</section>
+
+<!-- A14 -->
+<section class="s" style="padding:80px 140px 70px">
+  <div class="k">부록 14</div>
+  <h1 style="font-size:52px">장애 복구 · 시도 2로 완료</h1>
+  <div class="ap"><img src="img/32-관리화면-장애복구-시도2.png"></div>
+</section>
+
+<!-- A15 -->
+<section class="s" style="padding:80px 140px 70px">
+  <div class="k">부록 15</div>
+  <h1 style="font-size:52px">DLQ 처리 · 워커 4→1대 축소</h1>
+  <div class="ap"><img src="img/33-관리화면-DLQ처리-축소.png"></div>
+</section>
+
+<!-- A16 -->
+<section class="s" style="padding:80px 140px 70px">
+  <div class="k">부록 16</div>
+  <h1 style="font-size:52px">S3 수명 주기 → Glacier</h1>
+  <div class="ap"><img src="img/26-S3-수명주기-Glacier.png"></div>
+</section>
+
+<!-- A17 -->
+<section class="s" style="padding:80px 140px 70px">
+  <div class="k">부록 17</div>
+  <h1 style="font-size:52px">SNS 메일 구독 완료</h1>
+  <div class="ap"><img src="img/17-메일구독성공.png"></div>
 </section>
 
 
@@ -419,7 +548,10 @@ function tourScene(n){
 }
 // 6장 확장 시뮬레이터: 영상당 47초, 워커당 대기 2개 기준으로 최대 4대
 const sim=document.getElementById('sim'), simN=document.getElementById('sim-n'), $=id=>document.getElementById(id);
-function simDraw(){const n=+simN.value, w=Math.min(4,Math.ceil(n/2)), a=n*47, b=Math.ceil(n/w)*47, max=24*47, m=t=>(t/60).toFixed(1)+'분';
+// 마지막 영상이 끝나는 시각: 비는 워커가 다음 영상을 가져감. 추가 워커는 실측대로 약 9분(540초) 뒤 투입
+const lastDone=(n,w,delay)=>{const free=[0,...Array(w-1).fill(delay)];let end=0;for(let j=0;j<n;j++){free.sort((x,y)=>x-y);free[0]+=47;end=Math.max(end,free[0])}return end};
+console.assert(lastDone(16,1,0)===752&&lastDone(24,4,540)===705,'simulator');
+function simDraw(){const n=+simN.value, w=Math.min(4,Math.ceil(n/2)), a=lastDone(n,1,0), b=lastDone(n,w,540), max=60*47, m=t=>(t/60).toFixed(1)+'분';
   $('sim-nv').textContent=n+'개'; $('sim-w').querySelectorAll('i').forEach((e,i)=>e.classList.toggle('on',i<w));
   $('sim-a').style.width=a/max*100+'%'; $('sim-b').style.width=b/max*100+'%'; $('sim-at').textContent=m(a); $('sim-bt').textContent=m(b)}
 simN.addEventListener('input',simDraw); simDraw();
@@ -433,7 +565,7 @@ function arm(){if(armed||done||EMBED)return;armed=true;sim.classList.add('try-ri
     chip.style.left=simN.offsetLeft+simN.offsetWidth/2+'px';chip.style.top=simN.offsetTop+'px';sim.append(chip)});
   idle()}
 const idle=()=>{clearTimeout(idleT);if(armed&&!playing)idleT=setTimeout(()=>play(),5000)};
-const thumb=v=>[simN.offsetLeft+12+(v-1)/23*(simN.offsetWidth-24),simN.offsetTop+simN.offsetHeight/2];
+const thumb=v=>[simN.offsetLeft+12+(v-1)/59*(simN.offsetWidth-24),simN.offsetTop+simN.offsetHeight/2];
 function play(force){
   if(!(sim.classList.contains('shown')&&S[cur].contains(sim))||(!armed&&!force))return;
   gStop();chip?.remove();chip=null;playing=true;
@@ -442,7 +574,7 @@ function play(force){
   let t=0, v=+simN.value; at(v); ghost.classList.add('on');
   const drag=(to,ms)=>{const from=v,k=Math.abs(to-from)||1;gLater(t,()=>ghost.classList.add('drag'));
     for(let i=1;i<=k;i++)gLater(t+i*ms/k,()=>{simN.value=from+Math.sign(to-from)*i;simDraw();at(+simN.value)});t+=ms+250;v=to};
-  t=700; drag(4,900); drag(24,1600);
+  t=700; drag(8,1000); drag(60,2200);
   gLater(t+400,()=>{gStop();ghost.classList.remove('on');done=true;disarm()});
 }
 addEventListener('pointermove',()=>{if(!armed)return;if(playing)gStop();idle()});
