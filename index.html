@@ -1,0 +1,486 @@
+<!doctype html>
+<!-- 발표 슬라이드. 참고: 토스 앱/SLASH 톤 (흰 배경, 굵은 한글 제목, 연회색 둥근 카드, 파란색 하나만 강조, "~요" 말투)
+     + assertion-evidence (제목은 결론 한 문장, 본문은 근거). 자세한 설명은 대본(대본.txt, git 제외)에.
+     PDF 만들기: sh docs/slides/render.sh
+     발표: 크롬으로 열고 F 전체 화면, → 다음 / ← 이전, O 전체 보기, P 발표자 화면, 숫자+Enter 이동 -->
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--t1:#191f28;--t2:#4e5968;--t3:#8b95a1;--bl:#3182f6;--bl2:#e8f3ff;--g:#f2f4f6;--g2:#e5e8eb;--red:#f04452;--grn:#03b26c}
+body{font-family:"Apple SD Gothic Neo","Pretendard",sans-serif;color:var(--t1);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.s{width:1920px;height:1080px;padding:110px 140px 90px;position:relative;overflow:hidden;page-break-after:always;background:#fff;display:flex;flex-direction:column}
+.k{font-size:28px;font-weight:700;color:var(--bl);margin-bottom:20px}
+h1{font-size:68px;line-height:1.3;font-weight:800;letter-spacing:-.03em}
+h1 .b{color:var(--bl)}
+.sub{font-size:32px;color:var(--t2);margin-top:24px;line-height:1.5;font-weight:500}
+.ev{flex:1;display:flex;flex-wrap:nowrap;gap:36px;align-items:center;min-height:0;margin-top:56px}
+.n{position:absolute;right:140px;bottom:56px;font-size:22px;color:var(--t3);font-weight:600}
+.box{background:var(--g);border-radius:32px;padding:40px;display:flex;align-items:center;justify-content:center}
+.box img{display:block;border-radius:14px}
+.ev>.card{align-self:stretch;margin:auto 0}
+.card{background:var(--g);border-radius:28px;padding:44px 44px 40px;flex:1}
+.card .v{font-size:96px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.card .v small{font-size:44px;font-weight:700;color:var(--t2);margin-left:6px}
+.card .l{font-size:30px;color:var(--t2);margin-top:20px;font-weight:600;line-height:1.4}
+.card .h{font-size:40px;font-weight:800;letter-spacing:-.02em}
+.card .d{font-size:28px;color:var(--t2);margin-top:14px;line-height:1.45;font-weight:500}
+.card.on{background:var(--bl2)}.card.on .v,.card.on .h{color:var(--bl)}
+.chip{display:inline-block;font-size:24px;font-weight:700;color:var(--t3);margin-bottom:22px}
+.cap{font-size:28px;color:var(--t2);font-weight:600;margin-top:22px;text-align:center}
+.cap b{color:var(--t1)}
+.list{display:flex;flex-direction:column;gap:18px;width:100%}
+.li{display:grid;grid-template-columns:380px 60px 1fr;align-items:center;background:var(--g);border-radius:24px;padding:30px 40px;font-size:34px;font-weight:700}
+.li .x{color:var(--t3);text-decoration:line-through;font-weight:600}
+.li .ar{color:var(--t3);font-weight:400}
+.svc{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;width:100%}
+.svc div{background:var(--g);border-radius:22px;padding:22px 26px 20px;font-size:30px;font-weight:800;letter-spacing:-.01em}
+.svc div span{display:block;font-size:22px;font-weight:600;color:var(--t3);margin-top:8px}
+.crop{overflow:hidden;position:relative;border-radius:14px;background:#fff}
+.crop img{position:absolute;border-radius:0}
+.shot{box-shadow:0 0 0 2px var(--g2)}
+.mini{background:var(--g);border-radius:22px;padding:28px 34px;display:flex;align-items:baseline;gap:30px}
+.mini b{font-size:56px;font-weight:800;letter-spacing:-.03em;min-width:110px}.mini b small{font-size:28px;color:var(--t2);margin-left:4px}
+.mini span{font-size:26px;color:var(--t2);font-weight:600}.mini em{display:block;font-style:normal;font-size:22px;color:var(--t3)}
+.mini.on{background:var(--bl2)}.mini.on b{color:var(--bl)}
+.src{font-size:22px;color:var(--t3);font-weight:600;margin-top:18px}
+.ap{background:var(--g);border-radius:32px;flex:1;margin-top:36px;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0;padding:36px}
+.ap img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 0 0 1px var(--g2)}
+.ap .crop img{max-width:none;max-height:none;border-radius:0;box-shadow:none}
+.apl{font-size:28px;font-weight:800}
+.pill2{font-size:26px;font-weight:700;padding:12px 24px;border-radius:999px;background:#fff;color:var(--t2);box-shadow:0 0 0 2px var(--g2)}
+.pill2.on{background:var(--bl2);color:var(--bl);box-shadow:none}
+.cover{justify-content:center}
+.cover h1{font-size:96px}
+
+/* 6장 확장 시뮬레이터 */
+.sim{position:relative;display:grid;grid-template-columns:520px 300px 1fr;gap:40px;align-items:center;background:var(--g);border-radius:28px;padding:30px 44px;width:100%}
+.sim span{font-size:24px;font-weight:700;color:var(--t3)}
+.sim-in{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+.sim-in input{width:100%;height:36px;accent-color:var(--bl);cursor:pointer}
+.sim-in b{font-size:40px;font-weight:800;min-width:96px;text-align:right}
+.sim-w{display:flex;gap:18px;align-items:center}
+#sim-w{display:flex;gap:10px}#sim-w i{width:44px;height:44px;border-radius:12px;background:var(--g2);transition:background .3s}#sim-w i.on{background:var(--bl)}
+.sim-out{display:flex;flex-direction:column;gap:12px}
+.sim-out div{display:grid;grid-template-columns:120px 1fr 120px;gap:18px;align-items:center}
+.sim-out i{height:26px;border-radius:13px;background:#fff;overflow:hidden}
+.sim-out u{display:block;height:100%;border-radius:13px;background:var(--t3);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.sim-out .on u{background:var(--bl)}.sim-out .on span,.sim-out .on b{color:var(--bl)}
+.sim-out b{font-size:32px;font-weight:800;text-align:right}
+/* 12장 실제 화면 둘러보기 */
+.browser{width:1320px;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,27,55,.18);border:1px solid var(--g2);background:#fff}
+.b-bar{height:50px;background:var(--g);display:flex;align-items:center;gap:8px;padding:0 20px}
+.b-bar>i{width:14px;height:14px;border-radius:50%;background:#ff5f57}.b-bar>i:nth-child(2){background:#febc2e}.b-bar>i:nth-child(3){background:#28c840}
+.b-url{flex:1;margin:0 120px 0 28px;height:32px;border-radius:10px;background:#fff;font-size:18px;font-weight:600;color:var(--t2);display:flex;align-items:center;justify-content:center}
+.b-load{height:4px;background:var(--bl);transform:scaleX(0);transform-origin:0 50%;opacity:0}
+.b-load.go{animation:bload .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes bload{0%{opacity:1;transform:scaleX(0)}70%{opacity:1;transform:scaleX(.85)}100%{opacity:0;transform:scaleX(1)}}
+.b-screen{position:relative;width:1320px;height:700px;overflow:hidden}
+.b-view{position:absolute;inset:0;transform-origin:0 0;transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;opacity:0;transition:opacity .5s}
+.scene.on{opacity:1}
+.t-cur{position:absolute;left:0;top:0;margin:-4px 0 0 -6px;z-index:3;opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .3s;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25));pointer-events:none}
+.t-cur.on{opacity:1}
+.t-rip{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(49,130,246,.35);animation:rip .65s ease-out forwards;z-index:2}
+@keyframes rip{from{transform:scale(.2);opacity:1}to{transform:scale(1.6);opacity:0}}
+.t-bub{position:absolute;max-width:520px;background:var(--t1);color:#fff;font-size:28px;font-weight:600;line-height:1.45;padding:18px 26px;border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.25);opacity:0;transform:translateY(8px) scale(.96);transition:opacity .35s,transform .35s;z-index:4}
+.t-bub.on{opacity:1;transform:none}.t-bub b{color:#90c2ff}
+/* 직접 조작 안내: 칩 + 테두리 펄스 + 시연 커서 */
+.try-chip{position:absolute;z-index:20;transform:translate(-50%,calc(-100% - 16px));background:var(--t1);color:#fff;font-size:24px;font-weight:700;padding:10px 20px;border-radius:999px;white-space:nowrap;pointer-events:none;animation:tryIn .45s cubic-bezier(.34,1.56,.64,1) both,tryBob 1.8s ease-in-out .45s infinite}
+.try-chip::after{content:'';position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--t1);border-bottom:0}
+@keyframes tryIn{from{opacity:0;scale:.8}}@keyframes tryBob{50%{translate:0 -6px}}
+.try-ring::after{content:'';position:absolute;inset:0;border-radius:28px;pointer-events:none;animation:tryRing 1.8s ease-out infinite}
+@keyframes tryRing{0%{box-shadow:0 0 0 0 rgba(49,130,246,.45)}100%{box-shadow:0 0 0 18px rgba(49,130,246,0)}}
+.g-cur{position:absolute;left:0;top:0;margin:-4px 0 0 -6px;z-index:30;pointer-events:none;opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .3s;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+.g-cur.on{opacity:1}.g-cur.drag{transition:opacity .3s}
+body.ov .try-chip,body.ov .g-cur{display:none}
+body.blk::after{content:'';position:fixed;inset:0;background:#000;z-index:99}
+@media print{.try-chip,.g-cur,.t-cur,.t-bub{display:none}}
+
+.zcap{display:none}
+/* 화면에서 볼 때만: 한 장씩, 화면 크기에 맞게, 애니메이션. 인쇄(PDF)에는 영향 없음 */
+@media screen{
+html,body{height:100%;background:#0b0d10;overflow:hidden}
+.s{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%) scale(var(--z,1));opacity:0;visibility:hidden;
+  transition:opacity .25s ease,visibility 0s linear .25s}
+.s.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+.s .k,.s h1,.s .sub,.s .ev>*,.s .ev .card,.s .ev .li,.s .svc>div,.s .mini,.s .ap,.s .src{opacity:0;translate:0 28px;transition:none}
+.s.on .k,.s.on h1,.s.on .sub,.s.on .ev>*,.s.on .ev .card,.s.on .ev .li,.s.on .svc>div,.s.on .mini,.s.on .ap,.s.on .src{opacity:1;translate:0 0;transition:opacity .5s ease,translate .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*80ms + 120ms)}
+.s.on [data-step]:not(.shown){opacity:.1;translate:0 0;transition-delay:0s}
+.s.on [data-step].shown{opacity:1;transition-delay:0s}
+.s.on [data-step].shown.now .card,.s.on .card[data-step].shown.now{box-shadow:0 0 0 2px rgba(49,130,246,.35),0 14px 36px rgba(49,130,246,.16);transition:box-shadow .5s ease}
+/* 아키텍처 확대 투어 */
+.zoom{position:relative;overflow:hidden;border-radius:14px}
+.zoom img{display:block;transform-origin:0 0;transition:transform 1s cubic-bezier(.65,0,.35,1)}
+.zcap{position:absolute;left:28px;top:24px;background:var(--t1);color:#fff;font-size:30px;font-weight:700;padding:14px 26px;border-radius:999px;
+  opacity:0;translate:0 -10px;transition:opacity .35s,translate .45s}
+.s.on .zcap.cur{opacity:1!important;translate:0 0}
+.s.on .zcap:not(.cur){opacity:0!important}
+/* 전체 보기 (O) */
+body.ov .s{visibility:visible;opacity:1;cursor:pointer;transform:translate(var(--ox),var(--oy)) scale(var(--oz));left:0;top:0;transform-origin:0 0;box-shadow:0 0 0 2px #2a2f36;border-radius:8px}
+body.ov .s.on{box-shadow:0 0 0 6px var(--bl)}
+body.ov .s *{opacity:1!important;translate:0 0!important;transition:none!important}
+body.ov .s .zoom img{transform:none!important}
+.zcap{display:block}
+body.ov .zcap{display:none}
+body.ov{overflow:auto}
+#bar{position:fixed;left:0;bottom:0;height:4px;background:var(--bl);transition:width .5s cubic-bezier(.2,.8,.2,1);z-index:9}
+#jump{position:fixed;right:24px;bottom:20px;background:var(--t1);color:#fff;font:700 28px/1 sans-serif;padding:12px 18px;border-radius:12px;display:none;z-index:9}
+body.idle{cursor:none}
+body.embed #bar{display:none}
+@media (prefers-reduced-motion:reduce){.s,.s *{transition:none!important}}
+}
+</style></head><body>
+<div id="bar"></div><div id="jump"></div>
+
+<!-- 1 -->
+<section class="s cover">
+  <div class="k">클라우드컴퓨팅 기말 · 개인 프로젝트</div>
+  <h1>VOD 인코딩 파이프라인</h1>
+  <p class="sub" style="font-size:40px">영상이 몰리면 알아서 늘어나고,<br>서버가 죽어도 이어서 처리해요</p>
+  <p class="sub" style="margin-top:64px;font-size:34px;color:var(--t1);font-weight:700">22260018 김준승</p>
+  <div class="n" style="left:140px;right:auto">github.com/Junseung0526/vod-encoding-pipeline</div>
+</section>
+
+<!-- 2 -->
+<section class="s">
+  <div class="k">문제</div>
+  <h1>서버가 1대면, 마지막 영상은<br><span class="b">12분 넘게</span> 기다려야 해요</h1>
+  <div class="ev">
+    <div class="card"><div class="chip">실측</div><div class="v">47<small>초</small></div><div class="l">1080p 영상 1개를<br>720·480·360p로 변환</div></div>
+    <div class="card"><div class="chip">부하 테스트</div><div class="v">16<small>개</small></div><div class="l">한꺼번에<br>올라온 영상</div></div>
+    <div class="card on"><div class="chip">서버 1대일 때</div><div class="v"><span>12.5<small>분</small></span></div><div class="l">마지막 영상이<br>기다리는 시간</div></div>
+  </div>
+  <div class="n">2</div>
+</section>
+
+<!-- 3 -->
+<section class="s">
+  <div class="k">해결 방법</div>
+  <h1>받는 일과 변환하는 일을<br><span class="b">작업 대기열</span>로 나눴어요</h1>
+  <div class="ev">
+    <div class="card"><div class="h">Lambda</div><div class="d">진짜 영상인지 검사하고<br>대기열에 넣고 바로 끝</div></div>
+    <div data-step style="display:flex;align-items:center;gap:36px;flex:2"><div style="font-size:60px;color:var(--t3)">→</div>
+    <div class="card on"><div class="h">SQS 대기열</div><div class="d">한 작업은 한 워커만<br>못 끝내면 5분 뒤 다시 보여요</div></div></div>
+    <div data-step style="display:flex;align-items:center;gap:36px;flex:2"><div style="font-size:60px;color:var(--t3)">→</div>
+    <div class="card"><div class="h">워커 1~4대</div><div class="d">하나씩 꺼내 ffmpeg으로 변환<br>대기열이 길면 자동으로 늘어남</div></div></div>
+  </div>
+  <div class="n">3</div>
+</section>
+
+<!-- 4 -->
+<section class="s" style="padding-top:80px">
+  <div class="k">아키텍처</div>
+  <div class="ev" style="margin-top:6px;justify-content:center"><div class="box" style="padding:24px"><div class="zoom" style="width:1304px;height:820px"><img src="img/architecture.png" style="width:1304px;height:820px"><div class="zcap" data-step data-z="0,.14,.58,.34">① API Gateway 주소 하나로 들어오고, 상태는 DynamoDB에 저장해요</div><div class="zcap" data-step data-z=".60,.06,.98,.56">② 영상은 S3로 바로 올리고, Lambda가 진짜 영상인지 검사해요</div><div class="zcap" data-step data-z=".22,.33,.82,.58">③ 통과한 작업만 SQS에 넣고, 워커가 하나씩 꺼내 변환해요</div><div class="zcap" data-step data-z=".52,.30,.86,.88">④ 3번 실패하면 DLQ로 보내 따로 처리해요</div><div class="zcap" data-step data-z=".18,.50,.58,.92">⑤ 대기 작업 수를 보고 늘리고, 일이 생기면 메일을 보내요</div><div class="zcap" data-step data-z=".45,.74,.97,.93">⑥ 서비스 15개, 파일 하나로 배포해요</div></div></div></div>
+  <div class="n">4</div>
+</section>
+
+<!-- 5 -->
+<section class="s">
+  <div class="k">구성</div>
+  <h1>AWS 서비스 15개를<br><span class="b">파일 하나</span>로 2분 만에 배포해요</h1>
+  <div style="position:absolute;right:140px;top:110px;text-align:right"><div class="crop shot" style="width:713px;height:122px"><img src="img/crop1.png" style="width:100%;left:0;top:0"></div><div class="src">리소스 38개 CREATE_COMPLETE (실제 콘솔)</div></div>
+  <div class="ev" style="margin-top:64px">
+    <div class="svc">
+      <div style="background:var(--bl2);color:var(--bl)">API Gateway<span>HTTPS 주소</span></div>
+      <div>Lambda<span>API · 검사 · DLQ</span></div>
+      <div style="background:var(--bl2);color:var(--bl)">SQS<span>작업 대기열 · DLQ</span></div>
+      <div>DynamoDB<span>작업 상태</span></div>
+      <div>EC2<span>인코딩 워커</span></div>
+      <div>Auto Scaling<span>워커 1~4대</span></div>
+      <div>VPC<span>AZ 2곳</span></div>
+      <div>S3<span>원본 · 결과물</span></div>
+      <div>S3 Glacier<span>원본 보관</span></div>
+      <div>SNS<span>메일 알림</span></div>
+      <div>CloudWatch<span>지표 · 알람</span></div>
+      <div>CloudTrail<span>감사 기록</span></div>
+      <div style="background:var(--bl2);color:var(--bl)">CloudFormation<span>전체 자동 배포</span></div>
+      <div>Systems Manager<span>최신 AMI</span></div>
+      <div>IAM<span>LabRole</span></div>
+    </div>
+  </div>
+  <div class="n">5</div>
+</section>
+
+<!-- 6 -->
+<section class="s" data-act="마지막 단계에서 슬라이더를 끌어 보기 (안 만지면 5초 뒤 자동 시연, D로 바로)">
+  <div class="k">확장 기준</div>
+  <h1>CPU가 아니라 <span class="b">기다리는 작업 수</span>를<br>보고 워커를 늘려요</h1>
+  <div class="ev" style="flex-direction:column;gap:32px;margin-top:44px"><div style="display:flex;gap:36px;width:100%">
+    <div class="card"><div class="chip">지표</div><div class="h">대기 작업 ÷ 워커 수</div><div class="d">워커 1대가 떠안은<br>대기 작업 수</div></div>
+    <div class="card on" data-step><div class="chip">목표값</div><div class="v"><span>2</span><small>개</small></div><div class="l">허용 대기 약 1.5분<br>÷ 영상당 47초</div></div>
+    <div class="card" data-step><div class="chip">축소 보호</div><div class="h">변환 중엔 안 꺼요</div><div class="d">줄일 때도 일하는<br>워커는 남겨둬요</div></div>
+  </div>
+    <div class="sim" id="sim" data-step>
+      <div class="sim-in"><span>동시 업로드</span><input type="range" id="sim-n" min="1" max="24" value="16" aria-label="동시 업로드 영상 수"><b id="sim-nv">16개</b></div>
+      <div class="sim-w"><span>워커</span><div id="sim-w"><i></i><i></i><i></i><i></i></div></div>
+      <div class="sim-out"><div><span>서버 1대</span><i><u id="sim-a"></u></i><b id="sim-at"></b></div><div class="on"><span>자동 확장</span><i><u id="sim-b"></u></i><b id="sim-bt"></b></div></div>
+    </div>
+  </div>
+  <div class="src" style="margin-top:28px">AWS 공식 문서 "Scaling policy based on Amazon SQS"의 업로드 → 인코딩 예시와 같은 방식 · 아래 막대는 영상당 47초 단순 계산 (워커 켜지는 시간 제외)</div>
+  <div class="n">6</div>
+</section>
+
+<!-- 7 -->
+<section class="s">
+  <div class="k">업로드 · 검증</div>
+  <h1>확장자만 바꾼 가짜 영상은<br><span class="b">Lambda가</span> 걸러내요</h1>
+  <div class="ev">
+    <div class="card"><div class="h">S3로 바로 업로드</div><div class="d">서명된 주소로 올려서<br>큰 파일이 서버를 안 거쳐요</div></div>
+    <div class="card"><div class="h">100MB · 영상만</div><div class="d">크기와 형식을<br>서명 조건으로 제한해요</div></div>
+    <div class="card on"><div class="h"><span>진짜 영상만</span> 대기열로</div><div class="d">파일 앞부분 바이트를 보고<br>아니면 바로 실패 + 메일</div></div>
+  </div>
+  <div class="n">7</div>
+</section>
+
+<!-- 8 -->
+<section class="s">
+  <div class="k">HLS 재생</div>
+  <h1>인터넷이 느려지면<br>화질이 <span class="b">알아서</span> 내려가요</h1>
+  <div class="ev" style="margin-top:56px;gap:48px">
+    <div style="flex:1;min-width:0"><div class="box" style="padding:24px"><img src="img/02-HLS-720p.png" style="width:100%"></div><div class="cap"><b>720p</b> · 무늬가 선명해요</div></div>
+    <div style="flex:1;min-width:0"><div class="box" style="padding:24px"><img src="img/03-HLS-360p.png" style="width:100%"></div><div class="cap"><b>360p</b> · <span>물결무늬</span>가 생겨요</div></div>
+    <div style="flex:none;width:410px"><div class="crop shot" style="width:410px;height:262px"><img src="img/crop2.png" style="width:100%;left:0;top:0"></div><div class="cap">S3 hls/ 폴더 · 화질마다<br>4초 조각 5개 + 재생목록</div></div>
+  </div>
+  <div class="n">8</div>
+</section>
+
+<!-- 9 -->
+<section class="s">
+  <div class="k">자동 확장</div>
+  <h1>일이 몰리자 워커가<br><span class="b">1대에서 4대로</span> 늘었어요</h1>
+  <div class="ev" style="gap:64px">
+    <div><div class="crop shot" style="width:1139px;height:476px"><img src="img/crop3.png" style="width:100%;left:0;top:0"></div><div class="src">Auto Scaling 활동 기록 (실제 콘솔)</div></div>
+    <div style="display:flex;flex-direction:column;gap:20px;flex:1">
+      <div class="mini"><b>1<small>대</small></b><span>무거운 영상 24개<em>시작</em></span></div>
+      <div class="mini" data-step><b>3<small>대</small></b><span>워커당 대기 2개 넘음<em>12:19</em></span></div>
+      <div class="mini on" data-step><b>4<small>대</small></b><span>계속 밀려서 최대로<em>12:20</em></span></div>
+    </div>
+  </div>
+  <div class="n">9</div>
+</section>
+
+<!-- 10 -->
+<section class="s">
+  <div class="k">장애 대응</div>
+  <h1>변환 중에 워커를 꺼도<br>작업은 <span class="b">끝까지</span> 처리돼요</h1>
+  <div class="ev" style="flex-direction:column;gap:52px;margin-top:48px"><div style="display:flex;gap:24px;align-items:stretch;width:100%">
+    <div class="card" data-step><div class="chip">도중</div><div class="h" style="color:var(--red)"><span>워커 종료</span></div><div class="d">fail-test-1을 변환하던<br>워커를 일부러 껐어요</div></div>
+    <div class="card" data-step><div class="chip">바로</div><div class="h">새 워커</div><div class="d">Auto Scaling이<br>바로 새로 띄워요</div></div>
+    <div class="card" data-step><div class="chip">5분 뒤</div><div class="h">다시 대기열로</div><div class="d">SQS가 못 지운 메시지를<br>다시 보여줘요</div></div>
+    <div class="card on" data-step><div class="chip" style="color:var(--bl)">12:30</div><div class="h">완료</div><div class="d">다른 워커가 2번째<br>시도로 끝냈어요</div></div>
+  </div>
+    <div style="display:flex;align-items:center;gap:44px;align-self:flex-start"><div class="crop shot" style="width:1000px;height:229px"><img src="img/crop4.png" style="width:100%;left:0;top:0"><div style="position:absolute;left:0;right:0;top:50px;height:50px;border:4px solid var(--bl);border-radius:8px"></div></div><div class="src" style="margin:0;font-size:26px">관리 화면 · fail-test-1<br><b style="color:var(--bl)">시도 2</b>로 완료</div></div></div>
+  <div class="n">10</div>
+</section>
+
+<!-- 11 -->
+<section class="s">
+  <div class="k">보안 · 비용</div>
+  <h1>원본은 <span class="b">잠가두고</span>,<br>하루 뒤 싼 저장소로 옮겨요</h1>
+  <div class="ev" style="flex-direction:column;gap:52px;margin-top:48px"><div style="display:flex;gap:36px;width:100%">
+    <div class="card"><div class="v"><span>403</span></div><div class="l">원본(uploads/)은 거부<br>결과(outputs/)만 공개</div></div>
+    <div class="card"><div class="v">0<small>개</small></div><div class="l">워커로 들어오는 연결<br>(보안 그룹)</div></div>
+    <div class="card on"><div class="v">1<small>일</small></div><div class="l">지나면 원본을 Glacier로<br>옮겨요 (S3 수명 주기)</div></div>
+  </div>
+    <div style="align-self:flex-start"><div class="crop shot" style="width:1572px;height:80px"><img src="img/crop5.png" style="width:100%;left:0;top:0"></div><div class="src">S3 수명 주기 규칙 archive-originals (실제 콘솔)</div></div>
+  </div>
+  <div class="n">11</div>
+</section>
+
+<!-- 12 -->
+<section class="s" id="tour" style="padding:60px 140px 50px" data-act="라이브 시연 먼저. 막히면 → 를 눌러 실제 화면 둘러보기 (4단계)">
+  <div class="k">시연</div>
+  <h1 style="font-size:56px">직접 보여드릴게요</h1>
+  <div class="ev" style="margin-top:24px;justify-content:center"><div class="browser">
+    <div class="b-bar"><i></i><i></i><i></i><div class="b-url">관리 화면 · 실제 AWS 배포 (2026-12-03)</div></div>
+    <div class="b-load"></div>
+    <div class="b-screen">
+      <div class="b-view"><img class="scene on" src="tour/1.jpg" alt="워커 4대가 동시에 인코딩"><img class="scene" src="tour/2.jpg" alt="장애 복구 시도 2로 완료"><img class="scene" src="tour/3.jpg" alt="DLQ 처리와 워커 축소"></div>
+      <div class="t-bub"></div>
+      <svg class="t-cur" width="40" height="40" viewBox="0 0 24 24"><path d="M4 2l16 9-7 1.6L9.8 20z" fill="#191f28" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </div>
+  </div></div>
+  <i data-step hidden></i><i data-step hidden></i><i data-step hidden></i><i data-step hidden></i>
+  <div class="n">12</div>
+</section>
+
+<!-- 13 -->
+<section class="s">
+  <div class="k">결과</div>
+  <h1>실제 AWS에서 <span class="b">전부</span> 확인했어요</h1>
+  <div class="ev">
+    <div class="list" style="gap:12px">
+      <div class="li" style="grid-template-columns:380px 1fr"><span style="color:var(--t2)">배포</span><span>2분 · 리소스 38개</span></div>
+      <div class="li" style="grid-template-columns:380px 1fr"><span style="color:var(--t2)">인코딩 + HLS</span><span>영상당 14~48초 · 720p ↔ 360p 전환</span></div>
+      <div class="li" style="grid-template-columns:380px 1fr"><span style="color:var(--t2)">가짜 영상</span><span>바로 실패 처리</span></div>
+      <div class="li" style="grid-template-columns:380px 1fr"><span style="color:var(--t2)">자동 확장</span><span>1 → 3 → 4대 · 끝나면 1대로</span></div>
+      <div class="li" style="grid-template-columns:380px 1fr"><span style="color:var(--t2)">장애 복구</span><span>바로 교체 · 작업은 시도 2로 완료</span></div>
+      <div class="li" style="grid-template-columns:380px 1fr"><span style="color:var(--t2)">3번 실패</span><span>DLQ → 실패 처리 · 메일</span></div>
+    </div>
+  </div>
+  <div class="n">13</div>
+</section>
+
+<!-- 14 -->
+<section class="s cover">
+  <h1 style="font-size:160px;letter-spacing:-.02em">Q&amp;A</h1>
+  <p class="sub" style="font-size:36px">감사합니다 · 22260018 김준승</p>
+  <div class="n" style="left:140px;right:auto">github.com/Junseung0526/vod-encoding-pipeline</div>
+</section>
+
+
+<script>
+/* 화면 발표 모드 (인쇄/PDF에는 영향 없음)
+   → Space Enter PageDown: 다음(단계가 있으면 단계 먼저)  ← PageUp: 이전  Home/End
+   숫자 + Enter: 그 장으로  F: 전체 화면  O: 전체 보기  P: 발표자 화면(다음 장, 대본, 타이머·페이스)
+   B: 화면 끄기  D: 6장 시연 커서 바로 실행  R: 발표자 타이머 초기화 (한글 입력 상태에서도 동작)  */
+(()=>{
+const Q=new URLSearchParams(location.search), EMBED=Q.has('embed'), SPK=Q.has('speaker');
+if(SPK) return speaker();
+const S=[...document.querySelectorAll('.s')], bar=document.getElementById('bar'), jumpEl=document.getElementById('jump');
+if(EMBED) document.body.classList.add('embed');
+S.forEach(sl=>{let i=0;sl.querySelectorAll('.k,h1,.sub,.ev>*,.ev .card,.ev .li,.svc>div,.mini,.ap,.src').forEach(e=>e.style.setProperty('--i',i++))});
+let cur=0, pop=null, buf='';
+const keyOf=e=>/^Key[A-Z]$/.test(e.code)?e.code.slice(3).toLowerCase():e.key; // 한글 입력 상태에서도 단축키 동작
+const clamp=n=>Math.min(Math.max(n,0),S.length-1);
+const fit=()=>document.documentElement.style.setProperty('--z',Math.min(innerWidth/1920,innerHeight/1080));
+const steps=()=>[...S[cur].querySelectorAll('[data-step]')];
+function count(sl){ // 큰 숫자 카운트업
+  sl.querySelectorAll('.v,.mini b').forEach(el=>{const t=el.firstChild; if(!t||t.nodeType!==3) return;
+    const end=t.__v??(t.__v=t.nodeValue), to=parseFloat(end), dec=(end.split('.')[1]||'').length; if(isNaN(to)) return;
+    const t0=performance.now(), d=900; (function f(now){const k=Math.min((now-t0)/d,1), e=1-Math.pow(1-k,3);
+      t.nodeValue=k<1?(to*e).toFixed(dec):end; if(k<1) requestAnimationFrame(f)})(t0)})}
+function sync(){ // 단계 상태 → 확대/캡션/강조
+  const st=steps(), sh=st.filter(e=>e.classList.contains('shown')), last=sh[sh.length-1];
+  st.forEach(e=>e.classList.toggle('now',e===last)); st.forEach(e=>e.classList.toggle('cur',e===last));
+  const z=S[cur].querySelector('.zoom');
+  if(z){const img=z.querySelector('img'), W=z.clientWidth, H=z.clientHeight; let tf='none';
+    if(last&&last.dataset.z){const [x0,y0,x1,y1]=last.dataset.z.split(',').map(Number), k=Math.min(1/(x1-x0),1/(y1-y0),2.6),
+      tx=Math.min(0,Math.max(W-W*k,W/2-(x0+x1)/2*W*k)), ty=Math.min(0,Math.max(H-H*k,H/2-(y0+y1)/2*H*k)); tf=`translate(${tx}px,${ty}px) scale(${k})`}
+    img.style.transform=tf}
+  bar.style.width=(cur+1)/S.length*100+'%';
+  if(pop&&!pop.closed) pop.postMessage({cur,step:sh.length,total:S.length,act:S[cur].dataset.act||''},'*');
+  widgets(sh.length);
+  if(!EMBED) history.replaceState(null,'','#'+(cur+1)+(sh.length?'.'+sh.length:''));
+}
+function show(n,step=0){S[cur].classList.remove('on'); cur=clamp(n);
+  steps().forEach((e,i)=>e.classList.toggle('shown',i<step)); S[cur].classList.add('on'); count(S[cur]); sync()}
+function next(){const h=steps().find(e=>!e.classList.contains('shown')); h?(h.classList.add('shown'),sync()):cur<S.length-1&&show(cur+1)}
+function prev(){const sh=steps().filter(e=>e.classList.contains('shown')); sh.length?(sh.pop().classList.remove('shown'),sync()):cur>0&&show(cur-1,99)}
+function overview(on){document.body.classList.toggle('ov',on); if(!on){fit();return}
+  const cols=5, w=Math.floor((innerWidth-48*(cols+1))/cols), z=w/1920, h=1080*z;
+  S.forEach((sl,i)=>{sl.style.setProperty('--ox',48+(i%cols)*(w+48)+'px');sl.style.setProperty('--oy',48+Math.floor(i/cols)*(h+48)+'px');sl.style.setProperty('--oz',z)});
+  S[cur].scrollIntoView({block:'center'})}
+const act=k=>{
+  if(document.body.classList.contains('ov')){if(k==='Escape'||k==='o'||k==='O')overview(false);return}
+  if(/^\d$/.test(k)){buf+=k;jumpEl.textContent=buf;jumpEl.style.display='block';return}
+  if(k==='Enter'&&buf){show(+buf-1);buf='';jumpEl.style.display='none';return}
+  buf='';jumpEl.style.display='none';
+  if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(k))next();
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k))prev();
+  else if(k==='Home')show(0); else if(k==='End')show(S.length-1);
+  else if(k==='f'||k==='F')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+  else if(k==='o'||k==='O')overview(true);
+  else if(k==='b'||k==='B')document.body.classList.toggle('blk');
+  else if(k==='d'||k==='D')play(true);
+  else if(k==='r'||k==='R'){pop&&!pop.closed&&pop.postMessage({reset:1},'*')}
+  else if(k==='p'||k==='P'){pop=open(location.pathname+'?speaker','spk','width=1400,height=820'); setTimeout(sync,800)}};
+if(!EMBED){
+  addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return; if(e.target.matches('input')&&e.key.startsWith('Arrow'))return; e.preventDefault(); act(keyOf(e))});
+  S.forEach((sl,i)=>sl.addEventListener('click',()=>{if(document.body.classList.contains('ov')){overview(false);show(i)}}));
+  let t; addEventListener('mousemove',()=>{document.body.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>document.body.classList.add('idle'),2000)});
+}
+addEventListener('message',e=>{const d=e.data||{}; if(d.key)act(d.key); if(d.go!=null)show(d.go,d.step||0)});
+addEventListener('resize',()=>document.body.classList.contains('ov')?overview(true):fit());
+
+// 12장 실제 화면 둘러보기: → 마다 커서 이동·클릭·확대 + 말풍선 (좌표는 화면 비율)
+const TW=1320, TH=700, scenes=[
+  {img:0},
+  {img:0,at:[.12,.345],zoom:2.2,say:'영상이 몰리자 <b>워커 4대</b>가 동시에 변환해요'},
+  {img:0,at:[.5,.83],zoom:1.5,say:'HLS 재생 · 느려지면 <b>360p</b>로 알아서 내려가요'},
+  {img:1,at:[.45,.705],zoom:2.2,say:'변환 중 워커를 꺼도 <b>시도 2</b>로 끝났어요'},
+  {img:2,at:[.70,.64],zoom:1.8,say:'3번 실패한 영상은 <b>DLQ</b>로 → 실패 처리 + 메일'}];
+const tour=document.getElementById('tour'); let tT=[], tKey='';
+const tStop=()=>{tT.forEach(clearTimeout);tT=[]}, tLater=(ms,f)=>tT.push(setTimeout(f,ms));
+function tourScene(n){
+  const v=tour.querySelector('.b-view'), cu=tour.querySelector('.t-cur'), bub=tour.querySelector('.t-bub'), ld=tour.querySelector('.b-load'), imgs=v.querySelectorAll('img'), sc=scenes[n];
+  tStop(); bub.classList.remove('on'); v.style.transform='none';
+  const was=[...imgs].findIndex(i=>i.classList.contains('on')); let t0=0;
+  if(was!==sc.img){ld.classList.remove('go');void ld.offsetWidth;ld.classList.add('go');t0=600;tLater(450,()=>imgs.forEach((im,i)=>im.classList.toggle('on',i===sc.img)))}
+  if(!sc.at){cu.classList.remove('on');return}
+  const x=sc.at[0]*TW, y=sc.at[1]*TH, z=sc.zoom;
+  tLater(t0+100,()=>{cu.classList.add('on');cu.style.transform=`translate(${x}px,${y}px)`});
+  tLater(t0+800,()=>{cu.animate([{scale:1},{scale:.8},{scale:1}],{duration:220});
+    const r=document.createElement('span');r.className='t-rip';r.style.left=x+'px';r.style.top=y+'px';tour.querySelector('.b-screen').append(r);setTimeout(()=>r.remove(),700);
+    v.style.transform=`translate(${x-x*z}px,${y-y*z}px) scale(${z})`});
+  // 확대해도 클릭 지점은 제자리 → 말풍선은 반대쪽 모서리에 두어 가리지 않음
+  tLater(t0+1500,()=>{bub.innerHTML=sc.say;bub.style.left=(x>TW/2?28:TW-548)+'px';bub.style.top=(y>TH/2?28:TH-140)+'px';bub.classList.add('on')});
+}
+// 6장 확장 시뮬레이터: 영상당 47초, 워커당 대기 2개 기준으로 최대 4대
+const sim=document.getElementById('sim'), simN=document.getElementById('sim-n'), $=id=>document.getElementById(id);
+function simDraw(){const n=+simN.value, w=Math.min(4,Math.ceil(n/2)), a=n*47, b=Math.ceil(n/w)*47, max=24*47, m=t=>(t/60).toFixed(1)+'분';
+  $('sim-nv').textContent=n+'개'; $('sim-w').querySelectorAll('i').forEach((e,i)=>e.classList.toggle('on',i<w));
+  $('sim-a').style.width=a/max*100+'%'; $('sim-b').style.width=b/max*100+'%'; $('sim-at').textContent=m(a); $('sim-bt').textContent=m(b)}
+simN.addEventListener('input',simDraw); simDraw();
+// 직접 조작 안내: 단계가 열리면 칩 + 펄스, 마우스가 5초 멈춰 있으면 시연 커서가 대신 끌어 줌 (움직이면 멈춤)
+let gT=[], armed=false, done=false, playing=false, chip=null, ghost=null, idleT=0;
+const gStop=()=>{gT.forEach(clearTimeout);gT=[];playing=false;ghost?.classList.remove('on','drag')};
+const gLater=(ms,f)=>gT.push(setTimeout(f,ms));
+function disarm(){gStop();clearTimeout(idleT);armed=false;chip?.remove();chip=null;sim.classList.remove('try-ring')}
+function arm(){if(armed||done||EMBED)return;armed=true;sim.classList.add('try-ring');
+  gLater(1200,()=>{chip=document.createElement('div');chip.className='try-chip';chip.textContent='슬라이더를 움직여 보세요';
+    chip.style.left=simN.offsetLeft+simN.offsetWidth/2+'px';chip.style.top=simN.offsetTop+'px';sim.append(chip)});
+  idle()}
+const idle=()=>{clearTimeout(idleT);if(armed&&!playing)idleT=setTimeout(()=>play(),5000)};
+const thumb=v=>[simN.offsetLeft+12+(v-1)/23*(simN.offsetWidth-24),simN.offsetTop+simN.offsetHeight/2];
+function play(force){
+  if(!(sim.classList.contains('shown')&&S[cur].contains(sim))||(!armed&&!force))return;
+  gStop();chip?.remove();chip=null;playing=true;
+  if(!ghost){ghost=document.createElement('div');ghost.className='g-cur';ghost.innerHTML='<svg width="40" height="40" viewBox="0 0 24 24"><path d="M4 2l16 9-7 1.6L9.8 20z" fill="#191f28" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';sim.append(ghost)}
+  const at=v=>{const [x,y]=thumb(v);ghost.style.transform=`translate(${x}px,${y}px)`};
+  let t=0, v=+simN.value; at(v); ghost.classList.add('on');
+  const drag=(to,ms)=>{const from=v,k=Math.abs(to-from)||1;gLater(t,()=>ghost.classList.add('drag'));
+    for(let i=1;i<=k;i++)gLater(t+i*ms/k,()=>{simN.value=from+Math.sign(to-from)*i;simDraw();at(+simN.value)});t+=ms+250;v=to};
+  t=700; drag(4,900); drag(24,1600);
+  gLater(t+400,()=>{gStop();ghost.classList.remove('on');done=true;disarm()});
+}
+addEventListener('pointermove',()=>{if(!armed)return;if(playing)gStop();idle()});
+sim.addEventListener('pointerdown',()=>{done=true;disarm()});
+function widgets(step){
+  if(S[cur]===tour){const k=cur+'.'+step;if(k!==tKey){tKey=k;tourScene(Math.min(step,scenes.length-1))}}else{tKey='';tStop()}
+  if(S[cur].contains(sim)&&sim.classList.contains('shown'))arm();else{disarm();if(!S[cur].contains(sim))done=false}
+}
+const [h1,h2]=location.hash.slice(1).split('.'); fit(); show((parseInt(h1)||1)-1,parseInt(h2)||0);
+
+function speaker(){ // 발표자 화면: 현재/다음 장, 대본(로컬 notes.local.js), 타이머
+  document.head.insertAdjacentHTML('beforeend',`<style>@media screen{html,body{background:#111;color:#eee;overflow:hidden}
+  #sp{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:auto 1fr;gap:16px;padding:16px;height:100vh;font-family:"Apple SD Gothic Neo",sans-serif}
+  #sp iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#fff;pointer-events:none}
+  #sp .lab{font-size:15px;color:#8b95a1;margin:0 0 6px;font-weight:700}
+  #nt{grid-column:1/3;background:#1c1f24;border-radius:12px;padding:20px 26px;font-size:24px;line-height:1.6;white-space:pre-wrap;overflow:auto}
+  #tm{font:700 44px/1 "SF Mono",Menlo,monospace;margin-top:14px} #tm small{font-size:22px;color:#8b95a1} #pg{font-size:20px;color:#8b95a1;margin-top:8px}
+  #pc{font-size:20px;font-weight:700;margin-top:8px;color:#03b26c} #pc.late{color:#f04452} #ac{font-size:20px;font-weight:700;color:#ffd43b;margin-top:10px;line-height:1.4}}</style>`);
+  document.body.innerHTML=`<div id="sp"><div><p class="lab">현재 (←/→ 로 조작)</p><iframe id="c"></iframe></div>
+  <div><p class="lab">다음</p><iframe id="n"></iframe><div id="tm">00:00</div><div id="pc">→ 누르면 시작</div><div id="pg"></div><div id="ac"></div></div><div id="nt">대본을 불러오는 중…</div></div>`;
+  const base=location.pathname+'?embed', c=document.getElementById('c'), n=document.getElementById('n');
+  c.src=base; n.src=base; let t0=0, now=0;
+  // 대본 머리글 "(30초)" "(2~3분)"에서 장별 목표 시간(큰 값)을 읽어 페이스 표시
+  const secs=k=>{const m=((window.NOTES||{})[k]||'').match(/\((?:\d+~)?(\d+)(초|분)\)/);return m?+m[1]*(m[2]==='분'?60:1):0};
+  const mmss=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60|0).padStart(2,'0');
+  const tick=()=>{const el=t0?(Date.now()-t0)/1000:0, total=Object.keys(window.NOTES||{}).reduce((a,k)=>a+secs(k),0);
+    let goal=0; for(let k=1;k<=now;k++)goal+=secs(k);
+    document.getElementById('tm').innerHTML=mmss(el)+(total?` <small>/ ${mmss(total)}</small>`:'');
+    const pc=document.getElementById('pc'), late=el-goal; if(t0){pc.textContent=late>30?mmss(late)+' 늦음':'순조로움';pc.classList.toggle('late',late>30)}};
+  setInterval(tick,1000);
+  const sc=document.createElement('script'); sc.src='notes.local.js'; sc.onerror=()=>{document.getElementById('nt').textContent='대본 파일(notes.local.js)이 없어요. sh docs/slides/render.sh 를 실행하면 대본.txt에서 만들어져요.'}; document.head.appendChild(sc);
+  addEventListener('keydown',e=>{e.preventDefault(); const k=/^Key[A-Z]$/.test(e.code)?e.code.slice(3).toLowerCase():e.key; if(k==='r'){t0=0;tick();document.getElementById('pc').textContent='→ 누르면 시작';return} opener&&opener.postMessage({key:k},'*')});
+  addEventListener('message',e=>{const d=e.data; if(d.reset){t0=0;tick();document.getElementById('pc').textContent='→ 누르면 시작';return} if(d.cur==null)return;
+    if(!t0&&(d.cur>0||d.step>0))t0=Date.now(); now=d.cur; tick(); document.getElementById('ac').textContent=d.act?'손으로 할 일 · '+d.act:'';
+    c.contentWindow.postMessage({go:d.cur,step:d.step},'*'); n.contentWindow.postMessage({go:Math.min(d.cur+1,d.total-1),step:0},'*');
+    document.getElementById('pg').textContent=`${d.cur+1} / ${d.total}`;
+    document.getElementById('nt').textContent=(window.NOTES||{})[d.cur+1]||(window.NOTES?'(이 장은 대본 없음)':document.getElementById('nt').textContent)});
+}
+})();
+</script>
+</body></html>
