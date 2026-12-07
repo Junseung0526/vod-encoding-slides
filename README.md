@@ -1,6 +1,6 @@
 # VOD 인코딩 파이프라인 · 발표자료
 
-클라우드컴퓨팅 기말 개인 프로젝트 발표 (14장)
+클라우드컴퓨팅 기말 개인 프로젝트 발표 (본편 14장 + 부록 17장)
 
 ### [▶ 발표 바로 보기](https://junseung0526.github.io/vod-encoding-slides/)
 
@@ -16,7 +16,7 @@
 
 ## 갱신
 
-원본은 `vod-encoding-pipeline/docs/slides`에 있습니다. 고친 뒤 이 저장소에서 다음을 실행합니다.
+원본은 비공개 저장소 `vod-encoding-pipeline/docs/slides`에 있습니다. 부록의 콘솔 화면은 계정 ID·ARN·버킷 이름을 가렸고, `P` 발표자 화면에 대본이 나옵니다. 고친 뒤 이 저장소에서 다음을 실행합니다.
 
 ```bash
 python3 sync.py   # 부록 빼고, 캡처는 보이는 부분만 잘라 복사
