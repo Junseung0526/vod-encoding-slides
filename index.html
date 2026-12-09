@@ -613,7 +613,7 @@ function speaker(){ // 발표자 화면: 현재/다음 장, 대본(로컬 notes.
   const reset=()=>{t0=0;tick();document.getElementById('pc').textContent='→ 누르면 시작'};
   // 본 창(opener) 없이 아이패드에서 ?speaker 로 바로 열면 혼자 장 단위로 넘김
   // 본 창(opener)이 없으면 현재 장 iframe을 직접 넘기고, ?room 이 있으면 같은 키를 학교 PC로도 보냄
-  const live=()=>opener&&!opener.closed, ROOM=Q.get('room'); let last=null;
+  const live=()=>{try{return opener&&!opener.closed&&opener.location.origin===location.origin}catch{return false}}, ROOM=Q.get('room'); let last=null; // 다른 사이트 링크로 열면 opener가 남아 있어 같은 출처일 때만 본 창으로 봄
   sc.addEventListener('load',()=>last&&upd(last,true));
   const send=k=>{if(live())return opener.postMessage({key:k},'*'); c.contentWindow.postMessage({key:k},'*');
     ROOM&&fetch('https://ntfy.sh/'+encodeURIComponent(ROOM),{method:'POST',body:JSON.stringify({key:k})}).catch(()=>{document.getElementById('ac').textContent='⚠ 학교 PC로 전송 실패 (네트워크 확인)'})};
