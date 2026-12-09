@@ -598,7 +598,7 @@ function speaker(){ // 발표자 화면: 현재/다음 장, 대본(로컬 notes.
   #pc{font-size:20px;font-weight:700;margin-top:8px;color:#03b26c} #pc.late{color:#f04452} #ac{font-size:20px;font-weight:700;color:#ffd43b;margin-top:10px;line-height:1.4}
   #sp{touch-action:manipulation;-webkit-user-select:none;user-select:none} #rs{font:700 18px sans-serif;margin-top:10px;padding:10px 18px;border:0;border-radius:10px;background:#333;color:#eee}}</style>`);
   document.body.innerHTML=`<div id="sp"><div><p class="lab">현재 (←/→ 또는 터치: 왼쪽 1/3 이전, 나머지 다음)</p><iframe id="c"></iframe></div>
-  <div><p class="lab">다음</p><iframe id="n"></iframe><div id="tm">00:00</div><div id="pc">→ 누르면 시작</div><button id="rs">타이머 초기화</button><div id="pg"></div><div id="ac"></div></div><div id="nt">대본을 불러오는 중…</div></div>`;
+  <div><p class="lab">다음</p><iframe id="n"></iframe><div id="tm">00:00</div><div id="pc">→ 누르면 시작</div><button id="rs">타이머 초기화</button><div id="pg"></div><div id="q" style="font-size:16px;color:#8b95a1;margin-top:6px"></div><div id="ac"></div></div><div id="nt">대본을 불러오는 중…</div></div>`;
   const base=location.pathname+'?embed', c=document.getElementById('c'), n=document.getElementById('n');
   c.src=base; n.src=base; let t0=0, now=0;
   // 대본 머리글 "(30초)" "(2~3분)"에서 장별 목표 시간(큰 값)을 읽어 페이스 표시
@@ -615,8 +615,11 @@ function speaker(){ // 발표자 화면: 현재/다음 장, 대본(로컬 notes.
   // 본 창(opener)이 없으면 현재 장 iframe을 직접 넘기고, ?room 이 있으면 같은 키를 학교 PC로도 보냄
   const live=()=>{try{return opener&&!opener.closed&&opener.location.origin===location.origin}catch{return false}}, ROOM=Q.get('room'); let last=null; // 다른 사이트 링크로 열면 opener가 남아 있어 같은 출처일 때만 본 창으로 봄
   sc.addEventListener('load',()=>last&&upd(last,true));
+  // ntfy.sh 무료 한도(IP 기준 하루 메시지 수) 남은 횟수 표시
+  const quota=()=>fetch('https://ntfy.sh/v1/account').then(r=>r.json()).then(a=>{document.getElementById('q').textContent=`원격 남은 횟수 ${a.stats.messages_remaining} / ${a.limits.messages}`}).catch(()=>{});
+  ROOM&&quota();
   const send=k=>{if(live())return opener.postMessage({key:k},'*'); c.contentWindow.postMessage({key:k},'*');
-    ROOM&&fetch('https://ntfy.sh/'+encodeURIComponent(ROOM),{method:'POST',body:JSON.stringify({key:k})}).catch(()=>{document.getElementById('ac').textContent='⚠ 학교 PC로 전송 실패 (네트워크 확인)'})};
+    ROOM&&fetch('https://ntfy.sh/'+encodeURIComponent(ROOM),{method:'POST',body:JSON.stringify({key:k})}).then(quota).catch(()=>{document.getElementById('ac').textContent='⚠ 학교 PC로 전송 실패 (네트워크 확인)'})};
   document.getElementById('rs').addEventListener('click',e=>{e.stopPropagation();reset()});
   document.getElementById('sp').addEventListener('click',e=>send(e.clientX<innerWidth/3?'ArrowLeft':'ArrowRight'));
   addEventListener('keydown',e=>{e.preventDefault(); const k=/^Key[A-Z]$/.test(e.code)?e.code.slice(3).toLowerCase():e.key; if(k==='r')return reset(); send(k)});
