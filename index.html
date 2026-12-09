@@ -489,7 +489,8 @@ function sync(){ // 단계 상태 → 확대/캡션/강조
       tx=Math.min(0,Math.max(W-W*k,W/2-(x0+x1)/2*W*k)), ty=Math.min(0,Math.max(H-H*k,H/2-(y0+y1)/2*H*k)); tf=`translate(${tx}px,${ty}px) scale(${k})`}
     img.style.transform=tf}
   bar.style.width=(cur+1)/S.length*100+'%';
-  if(pop&&!pop.closed) pop.postMessage({cur,step:sh.length,total:S.length,act:S[cur].dataset.act||''},'*');
+  const ps={cur,step:sh.length,total:S.length,act:S[cur].dataset.act||''};
+  if(pop&&!pop.closed) pop.postMessage(ps,'*'); if(EMBED&&parent!==window) parent.postMessage(ps,'*'); // 발표자 화면 단독 모드가 단계까지 따라가게
   widgets(sh.length);
   if(!EMBED) history.replaceState(null,'','#'+(cur+1)+(sh.length?'.'+sh.length:''));
 }
@@ -521,6 +522,8 @@ if(!EMBED){
   let t; addEventListener('mousemove',()=>{document.body.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>document.body.classList.add('idle'),2000)});
 }
 addEventListener('message',e=>{const d=e.data||{}; if(d.key)act(d.key); if(d.go!=null)show(d.go,d.step||0)});
+// ?room=코드 로 열면 다른 기기(아이패드 발표자 화면)의 키를 ntfy.sh 중계로 받음
+const ROOM=Q.get('room'); if(ROOM&&!EMBED) new EventSource('https://ntfy.sh/'+encodeURIComponent(ROOM)+'/sse').onmessage=e=>{try{const d=JSON.parse(JSON.parse(e.data).message); d.key&&act(d.key)}catch{}};
 addEventListener('resize',()=>document.body.classList.contains('ov')?overview(true):fit());
 
 // 12장 실제 화면 둘러보기: → 마다 커서 이동·클릭·확대 + 말풍선 (좌표는 화면 비율)
@@ -609,18 +612,19 @@ function speaker(){ // 발표자 화면: 현재/다음 장, 대본(로컬 notes.
   const sc=document.createElement('script'); sc.src='notes.local.js'; sc.onerror=()=>{document.getElementById('nt').textContent='대본 파일(notes.local.js)이 없어요. sh docs/slides/render.sh 를 실행하면 대본.txt에서 만들어져요.'}; document.head.appendChild(sc);
   const reset=()=>{t0=0;tick();document.getElementById('pc').textContent='→ 누르면 시작'};
   // 본 창(opener) 없이 아이패드에서 ?speaker 로 바로 열면 혼자 장 단위로 넘김
-  let solo=0; const soloGo=i=>{const L=c.contentDocument?.querySelectorAll('.s'); if(opener||!L?.length)return;
-    solo=Math.max(0,Math.min(i,L.length-1)); upd({cur:solo,step:0,total:L.length,act:L[solo].dataset.act||''})};
-  c.addEventListener('load',()=>soloGo(0)); sc.addEventListener('load',()=>soloGo(solo));
-  const send=k=>{if(opener&&!opener.closed)return opener.postMessage({key:k},'*');
-    const d=k==='ArrowRight'||k===' '||k==='PageDown'?1:k==='ArrowLeft'||k==='PageUp'?-1:0; d&&soloGo(solo+d)};
+  // 본 창(opener)이 없으면 현재 장 iframe을 직접 넘기고, ?room 이 있으면 같은 키를 학교 PC로도 보냄
+  const live=()=>opener&&!opener.closed, ROOM=Q.get('room'); let last=null;
+  sc.addEventListener('load',()=>last&&upd(last,true));
+  const send=k=>{if(live())return opener.postMessage({key:k},'*'); c.contentWindow.postMessage({key:k},'*');
+    ROOM&&fetch('https://ntfy.sh/'+encodeURIComponent(ROOM),{method:'POST',body:JSON.stringify({key:k})}).catch(()=>{document.getElementById('ac').textContent='⚠ 학교 PC로 전송 실패 (네트워크 확인)'})};
   document.getElementById('rs').addEventListener('click',e=>{e.stopPropagation();reset()});
   document.getElementById('sp').addEventListener('click',e=>send(e.clientX<innerWidth/3?'ArrowLeft':'ArrowRight'));
   addEventListener('keydown',e=>{e.preventDefault(); const k=/^Key[A-Z]$/.test(e.code)?e.code.slice(3).toLowerCase():e.key; if(k==='r')return reset(); send(k)});
-  addEventListener('message',e=>{const d=e.data; if(d.reset)return reset(); upd(d)});
-  function upd(d){ if(d.cur==null)return;
+  addEventListener('message',e=>{const d=e.data||{}; if(d.reset)return reset(); if(e.source===n.contentWindow)return;
+    const fromC=e.source===c.contentWindow; if(fromC&&live())return; last=d; upd(d,fromC)});
+  function upd(d,fromC){ if(d.cur==null)return;
     if(!t0&&(d.cur>0||d.step>0))t0=Date.now(); now=d.cur; tick(); document.getElementById('ac').textContent=d.act?'손으로 할 일 · '+d.act:'';
-    c.contentWindow.postMessage({go:d.cur,step:d.step},'*'); n.contentWindow.postMessage({go:Math.min(d.cur+1,d.total-1),step:0},'*');
+    fromC||c.contentWindow.postMessage({go:d.cur,step:d.step},'*'); n.contentWindow.postMessage({go:Math.min(d.cur+1,d.total-1),step:0},'*');
     document.getElementById('pg').textContent=`${d.cur+1} / ${d.total}`;
     document.getElementById('nt').textContent=(window.NOTES||{})[d.cur+1]||(window.NOTES?'(이 장은 대본 없음)':document.getElementById('nt').textContent)}
 }
