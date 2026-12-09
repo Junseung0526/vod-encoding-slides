@@ -625,7 +625,19 @@ function speaker(){ // 발표자 화면: 현재/다음 장, 대본(로컬 notes.
   let fs=+localStorage.spFont||24; const font=d=>{fs=Math.max(12,Math.min(60,fs+d)); localStorage.spFont=fs; document.getElementById('nt').style.fontSize=fs+'px'}; font(0);
   document.getElementById('fm').addEventListener('click',e=>{e.stopPropagation();font(-2)});
   document.getElementById('fp').addEventListener('click',e=>{e.stopPropagation();font(2)});
-  document.getElementById('sp').addEventListener('click',e=>send(e.clientX<innerWidth/3?'ArrowLeft':'ArrowRight'));
+  let peek=false; // 리모컨 모드(?hold): 평소엔 ◀ ▶ 버튼만, 꾹 누르는 동안만 대본 화면
+  document.getElementById('sp').addEventListener('click',e=>peek||send(e.clientX<innerWidth/3?'ArrowLeft':'ArrowRight'));
+  if(Q.has('hold')){
+    document.head.insertAdjacentHTML('beforeend',`<style>body.hold{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+    body.hold:not(.peek) #sp{visibility:hidden} body.hold.peek #rm{display:none}
+    #rm{position:fixed;inset:0;display:flex;gap:16px;padding:24px;background:#111} #rm button{flex:1;border:0;border-radius:24px;background:#2a2d33;color:#eee;font-size:64px}</style>`);
+    document.body.classList.add('hold');
+    document.body.insertAdjacentHTML('beforeend','<div id="rm"><button data-k="ArrowLeft">◀</button><button data-k="ArrowRight">▶</button></div>');
+    document.querySelectorAll('#rm button').forEach(b=>b.addEventListener('click',()=>peek||send(b.dataset.k)));
+    let ht; const end=()=>{clearTimeout(ht); if(peek)setTimeout(()=>{peek=false;document.body.classList.remove('peek')})};
+    addEventListener('pointerdown',()=>{clearTimeout(ht); ht=setTimeout(()=>{peek=true;document.body.classList.add('peek')},400)});
+    addEventListener('pointerup',end); addEventListener('pointercancel',end); addEventListener('contextmenu',e=>e.preventDefault());
+  }
   addEventListener('keydown',e=>{e.preventDefault(); const k=/^Key[A-Z]$/.test(e.code)?e.code.slice(3).toLowerCase():e.key; if(k==='r')return reset(); send(k)});
   addEventListener('message',e=>{const d=e.data||{}; if(d.reset)return reset(); if(e.source===n.contentWindow)return;
     const fromC=e.source===c.contentWindow; if(fromC&&live())return; last=d; upd(d,fromC)});
