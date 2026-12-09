@@ -523,7 +523,7 @@ if(!EMBED){
 }
 addEventListener('message',e=>{const d=e.data||{}; if(d.key)act(d.key); if(d.go!=null)show(d.go,d.step||0)});
 // ?room=코드 로 열면 다른 기기(아이패드 발표자 화면)의 키를 ntfy.sh 중계로 받음
-const ROOM=Q.get('room'); if(ROOM&&!EMBED) new EventSource('https://ntfy.sh/'+encodeURIComponent(ROOM)+'/sse').onmessage=e=>{try{const d=JSON.parse(JSON.parse(e.data).message); d.key&&act(d.key)}catch{}};
+const ROOM=Q.get('room'); if(ROOM&&!EMBED) new EventSource('https://ntfy.sh/'+encodeURIComponent(ROOM)+'/sse').onmessage=e=>{try{const d=JSON.parse(JSON.parse(e.data).message); /^Arrow(Left|Right)$/.test(d.key)&&act(d.key)}catch{}}; // 방 코드만 알면 누구나 보낼 수 있어 넘기기만 허용
 addEventListener('resize',()=>document.body.classList.contains('ov')?overview(true):fit());
 
 // 12장 실제 화면 둘러보기: → 마다 커서 이동·클릭·확대 + 말풍선 (좌표는 화면 비율)
