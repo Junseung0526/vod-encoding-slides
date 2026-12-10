@@ -79,6 +79,7 @@ h1 .b{color:var(--bl)}
 .b-view{position:absolute;inset:0;transform-origin:0 0;transition:transform .9s cubic-bezier(.65,0,.35,1)}
 .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;opacity:0;transition:opacity .5s}
 .scene.on{opacity:1}
+#demo{position:absolute;inset:0;width:100%;height:100%;background:#0f172a;object-fit:contain;z-index:5;display:none}#tour.vid #demo{display:block}@media print{#demo{display:none!important}}
 .t-cur{position:absolute;left:0;top:0;margin:-4px 0 0 -6px;z-index:3;opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .3s;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25));pointer-events:none}
 .t-cur.on{opacity:1}
 .t-rip{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(49,130,246,.35);animation:rip .65s ease-out forwards;z-index:2}
@@ -291,14 +292,15 @@ body.embed #bar{display:none}
 </section>
 
 <!-- 12 -->
-<section class="s" id="tour" style="padding:60px 140px 50px" data-act="업로드 → 재생 화질 → 메일만. 막히면 → 를 눌러 실제 화면 둘러보기 (4단계)">
+<section class="s" id="tour" style="padding:60px 140px 50px" data-act="처음엔 녹화한 시연 영상(2분)이 재생. → 를 누르면 실제 화면 둘러보기 (4단계)">
   <div class="k">시연</div>
   <h1 style="font-size:56px">직접 보여드릴게요</h1>
   <div class="ev" style="margin-top:24px;justify-content:center"><div class="browser">
-    <div class="b-bar"><i></i><i></i><i></i><div class="b-url">관리 화면 · 실제 AWS 배포 (2026-12-03)</div></div>
+    <div class="b-bar"><i></i><i></i><i></i><div class="b-url" id="b-url">관리 화면 · 실제 AWS 배포 (2026-12-03)</div></div>
     <div class="b-load"></div>
     <div class="b-screen">
       <div class="b-view"><img class="scene on" src="tour/1.jpg" alt="워커 4대가 동시에 인코딩"><img class="scene" src="tour/2.jpg" alt="장애 복구 시도 2로 완료"><img class="scene" src="tour/3.jpg" alt="DLQ 처리와 워커 축소"></div>
+      <video id="demo" src="tour/demo.mp4" controls muted playsinline preload="metadata"></video>
       <div class="t-bub"></div>
       <svg class="t-cur" width="40" height="40" viewBox="0 0 24 24"><path d="M4 2l16 9-7 1.6L9.8 20z" fill="#191f28" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
     </div>
@@ -583,6 +585,8 @@ function play(force){
 addEventListener('pointermove',()=>{if(!armed)return;if(playing)gStop();idle()});
 sim.addEventListener('pointerdown',()=>{done=true;disarm()});
 function widgets(step){
+  const dv=$('demo'), onVid=S[cur]===tour&&step===0; tour.classList.toggle('vid',onVid); $('b-url').textContent=onVid?'시연 영상 · 실제 AWS 배포 (2026-12-10)':'관리 화면 · 실제 AWS 배포 (2026-12-03)';
+  if(onVid){if(dv.paused)dv.play().catch(()=>{})}else if(!dv.paused)dv.pause();
   if(S[cur]===tour){const k=cur+'.'+step;if(k!==tKey){tKey=k;tourScene(Math.min(step,scenes.length-1))}}else{tKey='';tStop()}
   if(S[cur].contains(sim)&&sim.classList.contains('shown'))arm();else{disarm();if(!S[cur].contains(sim))done=false}
 }
